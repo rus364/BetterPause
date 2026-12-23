@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Beat Saber PC 1.47.0 compatibility** is available on the [compat/bs-1.47.0 branch](https://github.com/rus364/BetterPause/tree/compat/bs-1.47.0) of this fork. The 1.47.0 build includes the color setting fix.
+
 # BetterPause
 - Allows you to fix the uncustomizable and ugly pause menu and replace it with a better one (with too many options)
 
