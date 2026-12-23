@@ -1,4 +1,4 @@
-﻿using BetterPause.Providers;
+using BetterPause.Providers;
 using BetterPause.UI;
 using HMUI;
 using ModestTree;
@@ -19,7 +19,7 @@ namespace BetterPause.Patches
 		}
 
 		[AffinityPostfix]
-		[AffinityPatch(typeof(LevelBar), nameof(LevelBar.Setup), AffinityMethodType.Normal, null, typeof(BeatmapLevel), typeof(BeatmapDifficulty), typeof(BeatmapCharacteristicSO))]
+		[AffinityPatch(typeof(LevelBar), nameof(LevelBar.Setup), AffinityMethodType.Normal, null, typeof(BeatmapLevel), typeof(BeatmapDifficulty), typeof(BeatmapCharacteristic))]
 		public void Postfix(LevelBar __instance, BeatmapLevel beatmapLevel)
 		{
 			Plugin.Log.Debug("Setting up...");	

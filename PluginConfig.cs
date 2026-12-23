@@ -1,4 +1,5 @@
-﻿using HMUI;
+using HMUI;
+using IPA.Config.Data;
 using IPA.Config.Stores;
 using IPA.Config.Stores.Attributes;
 using IPA.Config.Stores.Converters;
@@ -13,6 +14,23 @@ using UnityEngine;
 [assembly: InternalsVisibleTo(GeneratedStore.AssemblyVisibilityTarget)]
 namespace BetterPause
 {
+	// Accept existing HTML colors and preserve alpha on subsequent writes.
+	internal sealed class PauseColorConverter : ValueConverter<Color>
+	{
+		public override Value ToValue(Color obj, object parent)
+		{
+			return Value.Text("#" + ColorUtility.ToHtmlStringRGBA(obj));
+		}
+
+		public override Color FromValue(Value value, object parent)
+		{
+			var html = (value as Text)?.Value;
+			if (string.IsNullOrWhiteSpace(html) || !ColorUtility.TryParseHtmlString(html, out var parsed))
+				throw new ArgumentException("Invalid pause color", nameof(value));
+			return parsed;
+		}
+	}
+
 	internal class PluginConfig
 	{
 		//Too lazy to zenject
@@ -42,7 +60,7 @@ namespace BetterPause
 		[UseConverter(typeof(HexColorConverter))]
 		public virtual Color MapperNameColor { get; set; } = new Color(1f, 0.4f, 0.7f);
 		public virtual bool EnableDiffColor { get; set; } = false;
-		[UseConverter(typeof(HexColorConverter))]
+		[UseConverter(typeof(PauseColorConverter))]
 		public virtual Color DiffColor { get; set; } = new Color(1f, 1f, 1f).ColorWithAlpha(0.75f);
 
 		//Custom Button Colors
@@ -64,10 +82,10 @@ namespace BetterPause
 		public virtual bool EnableIForgorIntegration { get; set; } = false;
 		public virtual bool SyncColorsFromMainBackground { get; set; } = false;
 		public virtual bool FlipSyncedColors { get; set; } = false;
-		[UseConverter(typeof(HexColorConverter))]
-		public Color IForgorGradientColor1 { get; set; } = Color.gray.ColorWithAlpha(0.5f);
-		[UseConverter(typeof(HexColorConverter))]
-		public Color IForgorGradientColor2 { get; set; } = Color.gray.ColorWithAlpha(0.5f);
+		[UseConverter(typeof(PauseColorConverter))]
+		public virtual Color IForgorGradientColor1 { get; set; } = Color.gray.ColorWithAlpha(0.5f);
+		[UseConverter(typeof(PauseColorConverter))]
+		public virtual Color IForgorGradientColor2 { get; set; } = Color.gray.ColorWithAlpha(0.5f);
 		[UseConverter(typeof(EnumConverter<ImageView.GradientDirection>))]
 		public virtual ImageView.GradientDirection IForgorGradientDirection { get; set; } = ImageView.GradientDirection.Horizontal;
 

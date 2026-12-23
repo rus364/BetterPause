@@ -1,4 +1,4 @@
-﻿using BeatSaberMarkupLanguage;
+using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.MenuButtons;
 using HMUI;
 using System;
@@ -11,7 +11,7 @@ namespace BetterPause.UI
 		private BetterPauseView _view;
 		private MenuButton _menuButton;
 
-        public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+        protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
 		{
 			if (firstActivation)
 			{
@@ -36,7 +36,7 @@ namespace BetterPause.UI
 			MenuButtons.Instance.RegisterButton(_menuButton);
 		}
 
-        public override void BackButtonWasPressed(ViewController topViewController)
+        protected override void BackButtonWasPressed(ViewController topViewController)
 		{
 			BeatSaberUI.MainFlowCoordinator.DismissFlowCoordinator(this);
 		}
